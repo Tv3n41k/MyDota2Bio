@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Tv3n41k // DOTA 2 & GHOUL SQUAD</title>
+<style>
+:root{--n:#00ff41;--d:#008f11;--r:#ff003c;--c:#00f0ff}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:#020503;color:var(--n);font-family:'Share Tech Mono',monospace;min-height:100vh;display:flex;justify-content:center;padding:28px 20px 92px;overflow-x:hidden}
+canvas#c{position:fixed;inset:0;z-index:0;opacity:.65;pointer-events:none}
+.box{position:relative;z-index:1;width:100%;max-width:1260px;background:rgba(4,14,7,.92);border:2px solid var(--n);box-shadow:0 0 30px rgba(0,255,65,.25);border-radius:16px;padding:32px 36px;backdrop-filter:blur(8px);transition:.05s;height:fit-content}
+.box.gpu-crash{transform:skewX(-2deg) translate(3px,-2px);border-color:var(--r);box-shadow:-6px 0 25px var(--r),6px 0 25px var(--n);filter:contrast(1.35) hue-rotate(-25deg)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;border-bottom:1px dashed var(--d);padding-bottom:24px;margin-bottom:22px}
+.top-brand{display:flex;align-items:center;gap:22px}
+.torn{position:relative;display:flex;justify-content:center;align-items:center;flex-shrink:0}
+.torn.big{width:116px;height:116px}
+.torn.sm{width:82px;height:82px}
+.t-r1,.t-r2{position:absolute;inset:0;border-radius:50%;pointer-events:none}
+.t-r1{background:conic-gradient(var(--n),transparent 25%,var(--n) 45%,transparent 65%,#b8ffcb 85%,var(--n));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 5px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 5px));filter:drop-shadow(0 0 8px var(--n));animation:spin 3.2s linear infinite,jit .22s steps(2) infinite}
+.t-r2{inset:3px;border:2px dashed #b8ffcb;opacity:.85;animation:spin 5s linear reverse infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes jit{0%{clip-path:polygon(0 0,100% 2%,98% 100%,2% 97%)}50%{clip-path:polygon(3% 1%,97% 0,100% 96%,0 100%)}100%{clip-path:polygon(1% 3%,100% 0,96% 100%,0 98%)}}
+.t-ava{border-radius:50%;overflow:hidden;background:#050b07;border:2px solid #041207;z-index:1}
+.torn.big .t-ava{width:94px;height:94px}
+.torn.sm .t-ava{width:64px;height:64px}
+.t-ava img{width:100%;height:100%;object-fit:cover;filter:contrast(1.18)}
+.box.gpu-crash .t-r1{background:conic-gradient(var(--r),transparent 30%,var(--c) 60%,var(--r))}
+h1{font-family:'Rubik Glitch',Impact,sans-serif;font-size:clamp(44px,8vw,80px);color:#b8ffcb;text-shadow:0 0 10px var(--n),0 0 30px var(--n);letter-spacing:4px;cursor:pointer;line-height:1;word-break:break-word}
+h1.nick-crash{color:#fff;text-shadow:-5px 0 var(--r),5px 0 var(--c),0 0 25px var(--n);transform:skewX(10deg) scale(1.02)}
+.sub{margin-top:8px;color:#9effb3;font-size:15px}
+.socials{display:flex;flex-direction:column;gap:10px;min-width:280px}
+.btn,.id{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--n);padding:11px 16px;border-radius:10px;cursor:pointer;background:rgba(0,255,65,.08);color:#d6ffe0;text-decoration:none;font-size:14px;transition:.2s}
+.btn:hover,.id:hover{background:var(--n);color:#000;box-shadow:0 0 20px var(--n);font-weight:bold}
+.btn:hover svg,.id:hover svg{fill:#000}
+.sl{display:flex;align-items:center;gap:10px}
+.ic{width:20px;height:20px;fill:var(--n);flex-shrink:0}
+.id b,.btn b{background:var(--n);color:#000;padding:2px 8px;border-radius:4px;font-size:11px}
+.btn:hover b,.id:hover b{background:#000;color:var(--n)}
+.sf-live{border:1px solid var(--n);border-radius:12px;background:rgba(0,255,65,.08);padding:14px 18px;margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.sf-l{display:flex;align-items:center;gap:14px}
+.sf-m{width:60px;height:60px;border-radius:10px;border:1px solid var(--n);overflow:hidden;flex-shrink:0}
+.sf-m img{width:100%;height:100%;object-fit:cover}
+.sf-b{padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;margin-right:6px}
+.sf-b.win{background:var(--n);color:#000}
+.sf-b.lose{background:var(--r);color:#fff}
+.sf-st{display:flex;gap:12px;flex-wrap:wrap}
+.st-i{text-align:center;background:#030d06;border:1px solid var(--d);padding:6px 12px;border-radius:8px}
+.st-i span{display:block;font-size:10px;color:#8aff9e}
+.st-i b{font-size:16px;color:#fff}
+.sec{font-size:19px;margin:24px 0 16px;text-transform:uppercase;letter-spacing:2px;border-left:4px solid var(--n);padding-left:12px;color:#d6ffe0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card,.sq{border:1px solid var(--d);border-radius:14px;background:rgba(3,14,6,.95);overflow:hidden;transition:.25s}
+.card{cursor:pointer;display:flex;flex-direction:column}
+.card:hover,.sq:hover{transform:translateY(-5px);border-color:var(--n);box-shadow:0 0 24px rgba(0,255,65,.4)}
+.img{position:relative;height:280px;display:flex;justify-content:center;align-items:flex-end;border-bottom:1px solid var(--d);padding-top:24px;background:radial-gradient(circle,rgba(0,255,65,.15),transparent 75%)}
+.img img{max-height:100%;max-width:115%;object-fit:contain;filter:drop-shadow(0 0 14px rgba(0,255,65,.6))}
+.tag,.role{position:absolute;top:10px;font-size:10px;padding:3px 7px;border-radius:4px}
+.tag{left:10px;background:rgba(0,255,65,.15);border:1px solid #8aff9e;color:#d6ffe0}
+.role{right:10px;background:#000;border:1px solid var(--n)}
+.info{padding:16px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.name{font-size:20px;font-weight:bold;color:#d6ffe0;margin-bottom:6px;display:flex;justify-content:space-between}
+.name span{font-size:11px;color:var(--n);border:1px solid var(--d);padding:2px 6px;border-radius:4px}
+.desc{font-size:13px;color:#82e898;margin-bottom:10px;line-height:1.4}
+.tip{font-size:12px;border-left:2px solid var(--n);padding-left:8px;color:#baffc9}
+.sq{padding:18px;display:flex;flex-direction:column;gap:12px}
+.sq-t{display:flex;align-items:center;gap:14px;border-bottom:1px dashed var(--d);padding-bottom:12px}
+.sq-n{font-size:18px;font-weight:bold;color:#fff;word-break:break-word}
+.sq-bg{font-size:10px;background:rgba(0,255,65,.15);border:1px solid var(--n);padding:2px 7px;border-radius:4px;width:fit-content;margin-top:4px}
+.sq-tx{font-size:13px;color:#9effb3;line-height:1.45}
+.g-box{border:1px solid var(--n);border-radius:14px;background:rgba(2,10,4,.96);padding:20px;display:flex;flex-direction:column;gap:14px}
+.g-hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;border-bottom:1px dashed var(--d);padding-bottom:10px}
+.g-hud b{color:#fff}
+.g-ar{position:relative;height:135px;border:1px solid var(--d);border-radius:10px;background:#020804;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.cyc{width:50px;height:50px;border-radius:50%;border:3px dashed var(--c);display:flex;justify-content:center;align-items:center;font-size:20px;z-index:2}
+.wave{position:absolute;width:20px;height:20px;border-radius:50%;border:3px solid var(--r);opacity:0;pointer-events:none}
+.wave.boom{animation:boom .6s ease-out forwards}
+@keyframes boom{to{width:340px;height:340px;opacity:0}}
+.bar{width:100%;height:22px;background:#041208;border:1px solid var(--n);border-radius:6px;position:relative;overflow:hidden}
+.zone{position:absolute;left:31%;width:6%;height:100%;background:rgba(0,255,65,.35);border-inline:2px solid #fff}
+.cur{position:absolute;left:0;top:0;width:4px;height:100%;background:var(--r)}
+.g-btns{display:flex;gap:12px;flex-wrap:wrap}
+.gb{flex:1;min-width:170px;padding:13px;border-radius:10px;border:2px solid var(--n);background:rgba(0,255,65,.14);color:#fff;font-family:inherit;font-size:15px;font-weight:bold;cursor:pointer}
+.gb:hover:not(:disabled){background:var(--n);color:#000}
+.gb:disabled{opacity:.35;cursor:not-allowed}
+.gb.u{border-color:var(--r);background:rgba(255,0,60,.18)}
+.gb.u:hover:not(:disabled){background:var(--r);color:#fff}
+.pl{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9;width:calc(100% - 24px);max-width:740px;background:rgba(3,12,6,.96);border:1px solid var(--n);border-radius:12px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pb{background:rgba(0,255,65,.12);border:1px solid var(--n);color:var(--n);padding:5px 11px;border-radius:6px;cursor:pointer;font-family:inherit;font-weight:bold}
+.pb:hover{background:var(--n);color:#000}
+.eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+.eq i{width:3px;height:4px;background:var(--n)}
+.eq.on i{animation:eq .45s infinite alternate}
+.eq.on i:nth-child(2){animation-delay:.15s}.eq.on i:nth-child(3){animation-delay:.3s}
+@keyframes eq{to{height:16px}}
+.mod{position:fixed;inset:0;z-index:10;background:rgba(1,4,2,.94);display:none;justify-content:center;align-items:center;padding:16px;overflow-y:auto}
+.mod.open{display:flex}
+.mb{position:relative;width:100%;max-width:800px;background:#030905;border:2px solid var(--n);border-radius:16px;padding:24px;display:grid;grid-template-columns:1fr 1.2fr;gap:20px;align-items:center;margin:auto}
+.mi{height:290px;display:flex;justify-content:center;align-items:center}
+.mi img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 0 20px var(--n))}
+.mc{position:absolute;top:12px;right:12px;background:#000;border:1px solid var(--n);color:var(--n);padding:5px 12px;border-radius:6px;cursor:pointer;font-family:inherit}
+@media(max-width:960px){.grid{grid-template-columns:1fr}.top{flex-direction:column;text-align:center}.socials{width:100%;max-width:400px}}
+@media(max-width:650px){body{padding:12px 10px 88px}.box{padding:18px 12px}.top-brand,.sf-l{flex-direction:column;text-align:center}.socials{min-width:100%}.img{height:230px}.mb{grid-template-columns:1fr;text-align:center}.mi{height:200px}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="box" id="box">
+  <div class="top">
+    <div class="top-brand">
+      <div class="torn big"><div class="t-r1"></div><div class="t-r2"></div><div class="t-ava"><img id="ava-me" src="me.jpg"></div></div>
+      <div>
+        <div style="font-size:12px;letter-spacing:2px;margin-bottom:6px" id="sys">[ SYSTEM: DOTA 2 // PC & MOBILE ]</div>
+        <h1 id="nick" onclick="triggerCrash(8)" onmouseover="triggerCrash(8)">Tv3n41k</h1>
+        <div class="sub">1000-7 // Психокид с мида // Влетаю с блинка и забываю нажать БКБ</div>
+      </div>
+    </div>
+    <div class="socials">
+      <a class="btn" id="tg-link" target="_blank"><span class="sl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.9 8.2-2 9.2c-.1.7-.5.8-1.1.5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.5-5c.2-.2-.1-.3-.4-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9l11.5-4.4c.5-.2 1 .1.9.9z"/></svg><span>TELEGRAM КАНАЛ</span></span><b>GO</b></a>
+      <a class="btn" id="tt-link" target="_blank"><span class="sl"><svg class="ic" viewBox="0 0 24 24"><path d="M19.6 6.7A4.8 4.8 0 0 1 15.8 2.4V2h-3.4v13.7a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.4a6.3 6.3 0 1 0 5.4 6.3v-7a8.2 8.2 0 0 0 4.8 1.5V6.8c-.3 0-.7 0-1-.1z"/></svg><span>TIKTOK (@zxc_tven4ik)</span></span><b>GO</b></a>
+      <div class="id" onclick="cp()"><span class="sl"><svg class="ic" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 11l6.4 2.7a3.4 3.4 0 0 1 2-.6l2.9-4.1V8.9a4.5 4.5 0 1 1 4.5 4.5h-.1l-4.1 2.9v.2a3.4 3.4 0 0 1-6.7.7L.4 15.3A12 12 0 1 0 12 0z"/></svg><span>STEAM ID: <span id="fid">1876199153</span></span></span><b id="cb">COPY</b></div>
+    </div>
+  </div>
+
+  <div class="sf-live">
+    <div class="sf-l">
+      <div class="sf-m"><img id="sf-icon"></div>
+      <div>
+        <div style="font-size:11px;color:#8aff9e">[ LIVE OPENDOTA // ПОСЛЕДНЯЯ КАТКА НА SF ]</div>
+        <div id="sf-st" style="font-size:15px;color:#fff;margin-top:3px">Загрузка матча на Shadow Fiend...</div>
+        <div id="sf-mt" style="font-size:12px;color:#82e898;margin-top:3px">ID: 1876199153</div>
+      </div>
+    </div>
+    <div class="sf-st">
+      <div class="st-i"><span>K / D / A</span><b id="sf-kda">-- / -- / --</b></div>
+      <div class="st-i"><span>GPM / XPM</span><b id="sf-gpm">-- / --</b></div>
+      <div class="st-i"><span>ВРЕМЯ</span><b id="sf-dur">--:--</b></div>
+    </div>
+    <button class="pb" onclick="loadLastSF()">↻ ОБНОВИТЬ</button>
+  </div>
+
+  <div class="sec">Мини-игра: Поймай тайминг Eul + Requiem (SF)</div>
+  <div class="g-box">
+    <div class="g-hud"><span>РАУНД: <b id="gr">0 / 5</b></span><span>ОЧКИ: <b id="gs">0</b></span><span>КОМБО: <b id="gc">x0</b></span><span>РЕКОРД: <b id="gb">0</b></span></div>
+    <div class="g-ar"><div class="wave" id="wv"></div><div class="cyc" id="cyc">🌪️</div><div style="font-size:12px;margin-top:8px;color:#8aff9e" id="gt">Ветра: 2.50с | Идеал ульты на 0.83с (белая зона)</div></div>
+    <div class="bar"><div class="zone"></div><div class="cur" id="cur"></div></div>
+    <div style="text-align:center;font-size:14px;color:#d6ffe0" id="gl">Жми [1] ДАТЬ ЕУЛ, а в белой зоне жми [2] РЕКВИЕМ!</div>
+    <div class="g-btns"><button class="gb" id="be" onclick="castEul()">🌪️ [1] ДАТЬ ЕУЛ (2.5с)</button><button class="gb u" id="bu" onclick="castUlt()" disabled>💀 [2] КАСТ УЛЬТЫ (1.67с)</button></div>
+  </div>
+
+  <div class="sec">Сигнатурные герои (нажми для билда)</div>
+  <div class="grid">
+    <div class="card" onclick="openH('void')"><div class="img"><span class="tag">IMMORTAL SET</span><span class="role">MAIN</span><img id="iv"></div><div class="info"><div><div class="name">Void Spirit <span>[INFO]</span></div><div class="desc">Влетает с двух шагов, стирает тонких коров и уходит в астрал.</div></div><div class="tip">Прокаст за 0.5 сек + додж фокуса</div></div></div>
+    <div class="card" onclick="openH('sf')"><div class="img"><span class="tag">ARCANA: DEMON EATER</span><span class="role">MAGIC SF</span><img id="is"></div><div class="info"><div><div class="name">Shadow Fiend <span>[INFO]</span></div><div class="desc">Магический прокаст через койлы, Яшу и Каю, Блинк и реквием в толпу.</div></div><div class="tip">Сбрил пачку -> стакнул лес -> снёс Т2</div></div></div>
+    <div class="card" onclick="openH('es')"><div class="img"><span class="tag">ARCANA: PLANETFALL</span><span class="role">ECHO SLAM</span><img id="ie"></div><div class="info"><div><div class="name">Earthshaker <span>[INFO]</span></div><div class="desc">Ждёт идеальный момент для прыжка в 5 героев.</div></div><div class="tip">Блинк + Эхо + тотем по голове</div></div></div>
+  </div>
+
+  <div class="sec">Лютое Дота Пати // Ghoul Squad</div>
+  <div class="grid">
+    <div class="sq"><div class="sq-t"><div class="torn sm"><div class="t-r1"></div><div class="t-r2"></div><div class="t-ava"><img id="a1" src="ilya.jpg"></div></div><div><div class="sq-n">ZXCИльюхаZXC</div><div class="sq-bg">INVOKER GOD // GHOUL</div></div></div><div class="sq-tx">Илья — лютый потный на Инвокере. Разматывает на пианино, даёт прокасты по таймингу и держит страх всей карты.</div></div>
+    <div class="sq"><div class="sq-t"><div class="torn sm"><div class="t-r1"></div><div class="t-r2"></div><div class="t-ava"><img id="a2" src="nikita.jpg"></div></div><div><div class="sq-n">ФРУКТЫ</div><div class="sq-bg">RAMPAGE MACHINE // GHOUL</div></div></div><div class="sq-tx">Некитос — вечно делает рампаги и тащит соло нашу тиму, когда катка уже кажется проигранной.</div></div>
+    <div class="sq"><div class="sq-t"><div class="torn sm"><div class="t-r1"></div><div class="t-r2"></div><div class="t-ava"><img id="a3" src="igor.jpg"></div></div><div><div class="sq-n">Kenie_Suus</div><div class="sq-bg">КАРНАВАЛ-МЕН // GHOUL</div></div></div><div class="sq-tx">Игорёк — бесстрашно берёт перса, на котором ни разу не играл, чисто чтобы добить карточки в Карнавал, и героически фидит.</div></div>
+  </div>
+</div>
+<div class="pl">
+  <div style="display:flex;gap:8px"><button class="pb" id="pp" onclick="tMus()">▶ PLAY</button><button class="pb" onclick="nTrk()">⏭</button></div>
+  <div style="flex:1;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d6ffe0" id="pt">TRACK 1 // ZXC PHONK</div>
+  <div class="eq" id="eq"><i></i><i></i><i></i></div>
+</div>
+<div class="mod" id="mod" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="mb"><button class="mc" onclick="mod.classList.remove('open')">[ X ]</button><div class="mi"><img id="mi"></div><div><div style="font-size:12px;color:#8aff9e" id="ms"></div><h2 style="font-size:28px;color:#fff;margin-top:4px" id="mt"></h2><div style="margin:10px 0;padding:8px 10px;background:rgba(0,255,65,.1);border-left:3px solid var(--n);color:#fff;font-size:14px" id="mq"></div><ul style="list-style:none;font-size:13px;color:#a8ffbc;line-height:1.7;text-align:left" id="ml"></ul></div></div>
+</div>
+<script>
+const B=atob('aHR0cHM6Ly9jZG4uY2xvdWRmbGFyZS5zdGVhbXN0YXRpYy5jb20vYXBwcy9kb3RhMi92aWRlb3MvZG90YV9yZWFjdC9oZXJvZXMvcmVuZGVycy8=');
+iv.src=B+'void_spirit.png';is.src=B+'nevermore.png';ie.src=B+'earthshaker.png';
+document.getElementById('sf-icon').src=atob('aHR0cHM6Ly9jZG4uY2xvdWRmbGFyZS5zdGVhbXN0YXRpYy5jb20vYXBwcy9kb3RhMi9pbWFnZXMvZG90YV9yZWFjdC9oZXJvZXMvbmV2ZXJtb3JlLnBuZw==');
+document.getElementById('tg-link').href=atob('aHR0cHM6Ly90Lm1lL1R2M240MWtfb2ZmaWNpYWw=');
+document.getElementById('tt-link').href=atob('aHR0cHM6Ly93d3cudGlrdG9rLmNvbS9AenhjX3R2ZW40aWs=');
+const lk=document.createElement('link');lk.rel='stylesheet';lk.href=atob('aHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1SdWJpaytHbGl0Y2gmZmFtaWx5PVNoYXJlK1RlY2grTW9ubyZkaXNwbGF5PXN3YXA=');document.head.appendChild(lk);
+
+const fb=[atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC80ZS9jMS84Zi80ZWMxOGY1YzE5YjQ2ZTU2ZDY4Y2Y3YjZkMzI0YzU5YS5qcGc='),atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC84Mi85Yi80YS84MjliNGE5YzE5YjQ2ZTU2ZDY4Y2Y3YjZkMzI0YzU5YS5qcGc='),atob('aHR0cHM6Ly9pLnBpbmltZy5jb20vNzM2eC8xYS8zYi85Yy8xYTNiOWM1YzE5YjQ2ZTU2ZDY4Y2Y3YjZkMzI0YzU5YS5qcGc=')];
+[a1,a2,a3].forEach((e,i)=>e.onerror=()=>e.src=fb[i]);
+document.getElementById('ava-me').onerror=function(){this.src=fb[0]};
+
+async function loadLastSF(){
+  const st=document.getElementById('sf-st'),mt=document.getElementById('sf-mt');st.innerText='Загрузка матча...';
+  try{
+    const r=await fetch(atob('aHR0cHM6Ly9hcGkub3BlbmRvdGEuY29tL2FwaS9wbGF5ZXJzLzE4NzYxOTkxNTMvbWF0Y2hlcz9oZXJvX2lkPTExJmxpbWl0PTE=')),d=await r.json();
+    if(!d||!d.length){st.innerText='Матчи на SF скрыты (открой историю матчей в Доте)';return}
+    const m=d[0],w=(m.player_slot<128)===m.radiant_win,dt=new Date(m.start_time*1000).toLocaleDateString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    st.innerHTML=`<span class="sf-b ${w?'win':'lose'}">${w?'ПОБЕДА':'ПОРАЖЕНИЕ'}</span> Shadow Fiend #${m.match_id}`;
+    mt.innerText=`${dt} | ${m.game_mode===23?'Turbo':'All Pick / Ranked'}`;
+    document.getElementById('sf-kda').innerText=`${m.kills} / ${m.deaths} / ${m.assists}`;
+    document.getElementById('sf-gpm').innerText=`${m.gold_per_min} / ${m.xp_per_min}`;
+    document.getElementById('sf-dur').innerText=`${Math.floor(m.duration/60)}:${String(m.duration%60).padStart(2,'0')}`;
+  }catch(e){st.innerText='Ошибка связи с OpenDota API'}
+}
+loadLastSF();
+
+const HD={
+  void:{t:'VOID SPIRIT // INAI',s:'MAIN // ПОЗИЦИЯ 1-2',i:B+'void_spirit.png',q:'"Шагни в астрал — и тебя уже нет."',l:['⚡ Влёт с Astral Step + ремнант','🛡️ Dissimilate для доджа ультов','🔥 ПТ, Кайя, Аганим, БКБ, Октарин']},
+  sf:{t:'SHADOW FIEND // NEVERMORE',s:'DEMON EATER // MAGIC SF',i:B+'nevermore.png',q:'"Реквием душ — и минус тима."',l:['⚡ 3 койла + ульта с блинка','💀 Feast of Souls + Яша-Кая','🔥 Трэвела, Яша-Кая, Блинк, БКБ, Аганим']},
+  es:{t:'EARTHSHAKER // RAIGOR',s:'PLANETFALL // ECHO SLAM',i:B+'earthshaker.png',q:'"Один прыжок — и минус трон."',l:['⚡ Блинк в крипов + Echo Slam','🪨 Фисура на отрезание','🔥 Арканы, Блинк, Шард, Аганим, БКБ']}
+};
+function openH(k){const h=HD[k];mt.innerText=h.t;ms.innerText=h.s;mi.src=h.i;mq.innerText=h.q;ml.innerHTML=h.l.map(x=>`<li>${x}</li>`).join('');mod.classList.add('open');triggerCrash(6)}
+
+let gA=0,gS=0,gF=0,gR=0,gP=0,gC=0,gB=+(localStorage.getItem('sf_best')||0);gb.innerText=gB;
+function castEul(){if(gA)return;if(gR>=5){gR=0;gP=0;gC=0}gR++;gA=1;gS=performance.now();gr.innerText=gR+' / 5';gs.innerText=gP;be.disabled=true;bu.disabled=false;gl.innerText='Лови бегунок в белой зоне (0.83с)...';const tk=()=>{if(!gA)return;const t=(performance.now()-gS)/1000;cur.style.left=Math.min(100,t*40)+'%';cyc.style.transform=`translateY(${-Math.sin(Math.min(t/2.5,1)*Math.PI)*34}px) rotate(${t*540}deg)`;gt.innerText=`Прошло: ${t.toFixed(2)}с / 2.50с`;t>=2.5?endR(2.5,1):gF=requestAnimationFrame(tk)};gF=requestAnimationFrame(tk)}
+function castUlt(){if(gA)endR((performance.now()-gS)/1000,0)}
+function endR(t,to){gA=0;cancelAnimationFrame(gF);be.disabled=false;bu.disabled=true;cyc.style.transform='';wv.classList.remove('boom');void wv.offsetWidth;wv.classList.add('boom');const df=Math.abs(t-0.83);let p=0,m='';if(to){gC=0;m='❌ ПРОСПАЛ! Враг нажал БКБ.'}else if(df<=0.06){gC++;p=100*gC;m=`🔥 ИДЕАЛ (${t.toFixed(2)}с)! +${p}`}else if(df<=0.18){gC++;p=50*gC;m=`⚡ ХОРОШО (${t.toFixed(2)}с)! +${p}`}else if(t<0.83){gC=0;m=`💀 РАНО (${t.toFixed(2)}с)! Враг ещё в ветрах!`}else{gC=0;m=`🐢 ПОЗДНО (${t.toFixed(2)}с)! Враг ушёл!`}gP+=p;if(gP>gB){gB=gP;localStorage.setItem('sf_best',gB)}gs.innerText=gP;gc.innerText='x'+gC;gb.innerText=gB;if(gR===5)m+=` | ИТОГ: ${gP}`;gl.innerText=m}
+
+const tr=[{f:'track1.mp3',n:'TRACK 1 // ZXC PHONK'},{f:'track2.mp3',n:'TRACK 2 // 1000-7 BASS'}];
+let ti=0,pl=0,au=null,st=0,ac=null,sp=0;
+function tMus(){pl?sMus():pMus()}
+function pMus(){pl=1;pp.innerText='⏸ PAUSE';eq.classList.add('on');if(!au)au=new Audio();au.src=tr[ti].f;au.loop=true;au.volume=0.55;pt.innerText=tr[ti].n;au.play().catch(()=>{pt.innerText='SYNTH PHONK // 140 BPM';sSyn()})}
+function sMus(){pl=0;pp.innerText='▶ PLAY';eq.classList.remove('on');if(au)au.pause();clearInterval(st)}
+function nTrk(){ti=(ti+1)%tr.length;if(pl){sMus();pMus()}else pt.innerText=tr[ti].n}
+function sSyn(){clearInterval(st);ac=ac||new(window.AudioContext||window.webkitAudioContext)();const nt=[55,55,65.4,55,73.4,65.4,49,55];st=setInterval(()=>{if(!pl)return;const nw=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type=sp%2?'triangle':'sawtooth';o.frequency.setValueAtTime(nt[sp%8],nw);g.gain.setValueAtTime(0.14,nw);g.gain.exponentialRampToValueAtTime(0.001,nw+0.19);o.connect(g);g.connect(ac.destination);o.start(nw);o.stop(nw+0.2);sp++},215)}
+
+const cv=document.getElementById('c'),cx=cv.getContext('2d'),gc='0123456789@#$%&*<>!?_X0';let d=[],cr=0;
+const rs=()=>{cv.width=innerWidth;cv.height=innerHeight;d=Array(Math.floor(cv.width/16)).fill(1)};rs();onresize=rs;
+function triggerCrash(f){cr=Math.max(cr,f)}
+setInterval(()=>{cx.fillStyle='rgba(2,5,3,.09)';cx.fillRect(0,0,cv.width,cv.height);cx.font='16px monospace';if(Math.random()>.955)triggerCrash(6);if(cr>0){cr--;nick.classList.add('nick-crash');nick.innerText='Tv3n41k'.split('').map(z=>Math.random()>.45?gc[Math.floor(Math.random()*gc.length)]:z).join('');Math.random()>.55?(box.classList.add('gpu-crash'),sys.innerText='[ GPU_VRAM_DUMP // 0x0000DEAD ]'):box.classList.remove('gpu-crash')}else{nick.classList.remove('nick-crash');box.classList.remove('gpu-crash');nick.innerText='Tv3n41k';sys.innerText='[ SYSTEM: DOTA 2 // PC & MOBILE ]'}d.forEach((y,i)=>{const g=cr>0&&Math.random()>.6;cx.fillStyle=g?['#fff','#ff003c','#00f0ff','#39ff14'][Math.floor(Math.random()*4)]:'#00ff41';cx.fillText(g?gc[Math.floor(Math.random()*gc.length)]:Math.floor(Math.random()*10),i*16+(g?(Math.random()-.5)*36:0),y*16);d[i]=y*16>cv.height&&Math.random()>.975?0:y+1});if(cr>0)for(let k=0;k<4;k++){const sy=Math.random()*cv.height,sh=8+Math.random()*45;cx.drawImage(cv,0,sy,cv.width,sh,(Math.random()-.5)*80,sy,cv.width,sh)}},40);
+function cp(){navigator.clipboard.writeText(fid.innerText);cb.innerText='OK!';setTimeout(()=>cb.innerText='COPY',1200)}
+</script>
+</body>
+</html>
